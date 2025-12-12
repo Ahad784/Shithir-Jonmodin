@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Happy Birthday</title>
+<style>
+body{
+    margin:0;
+    background:#cfefff;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+/* Heart mouse */
+.heart{
+    position:fixed;
+    color:pink;
+    font-size:16px;
+    pointer-events:none;
+    animation:fade 1s forwards;
+}
+@keyframes fade{
+    to{opacity:0;transform:translateY(-25px);}
+}
+
+/* Main box */
+.box{
+    position:absolute;
+    width:80%;
+    height:80%;
+    border:6px solid white;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    box-sizing:border-box;
+}
+
+/* Flower decoration */
+.flower{
+    position:absolute;
+    width:22px;
+    height:22px;
+    background:white;
+    border-radius:50%;
+}
+.flower::after{
+    content:"";
+    position:absolute;
+    inset:4px;
+    background:#ffd1dc;
+    border-radius:50%;
+}
+
+/* Text */
+h1{
+    margin-top:30%;
+    text-align:center;
+    font-size:46px;
+    color:#2b6cb0;
+    animation:pop 1.2s ease;
+}
+@keyframes pop{
+    from{transform:scale(0);opacity:0;}
+    to{transform:scale(1);opacity:1;}
+}
+
+/* Pink petals */
+.petal{
+    position:fixed;
+    width:10px;
+    height:10px;
+    background:pink;
+    border-radius:50%;
+    animation:fall 5s linear;
+}
+@keyframes fall{
+    to{transform:translateY(120vh);}
+}
+
+/* Fireworks */
+.firework{
+    position:fixed;
+    width:6px;
+    height:6px;
+    background:hotpink;
+    border-radius:50%;
+    animation:explode 1s ease-out;
+}
+@keyframes explode{
+    to{transform:scale(20);opacity:0;}
+}
+
+button{
+    position:absolute;
+    bottom:30px;
+    left:50%;
+    transform:translateX(-50%);
+    padding:14px 30px;
+    font-size:18px;
+    background:#2b6cb0;
+    color:white;
+    border:none;
+    border-radius:8px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box" id="box">
+    <h1>Happy Birthday<br>Sajrina Shithu</h1>
+</div>
+
+<button onclick="go()">Next Surprise →</button>
+
+<script>
+/* Hearts */
+document.addEventListener("mousemove",e=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=e.pageX+"px";
+    h.style.top=e.pageY+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+});
+
+/* Petals */
+setInterval(()=>{
+    let p=document.createElement("div");
+    p.className="petal";
+    p.style.left=Math.random()*100+"vw";
+    document.body.appendChild(p);
+    setTimeout(()=>p.remove(),5000);
+},200);
+
+/* Fireworks */
+setInterval(()=>{
+    let f=document.createElement("div");
+    f.className="firework";
+    f.style.left=Math.random()*100+"vw";
+    f.style.top=Math.random()*60+"vh";
+    document.body.appendChild(f);
+    setTimeout(()=>f.remove(),1000);
+},800);
+
+/* Flowers around box */
+const box=document.getElementById("box");
+for(let i=0;i<18;i++){
+    let f=document.createElement("div");
+    f.className="flower";
+    f.style.left=(i*5+5)+"%";
+    f.style.top="-10px";
+    box.appendChild(f.cloneNode(true));
+    let b=f.cloneNode(true);
+    b.style.top="calc(100% - 10px)";
+    b.style.left=(i*5+5)+"%";
+    box.appendChild(b);
+}
+for(let i=0;i<12;i++){
+    let l=document.createElement("div");
+    l.className="flower";
+    l.style.left="-10px";
+    l.style.top=(i*7+10)+"%";
+    box.appendChild(l);
+    let r=l.cloneNode(true);
+    r.style.left="calc(100% - 10px)";
+    box.appendChild(r);
+}
+
+function go(){
+    location="page2.html";
+}
+</script>
+
+</body>
+</html>

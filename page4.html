@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>For Sajrina</title>
+<style>
+body{
+    margin:0;
+    background:#2ec4c6;
+    height:100vh;
+    overflow:hidden;
+    font-family:Georgia;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* Letter */
+.letter{
+    width:75%;
+    background:#dff7f5;
+    color:#0f4c5c;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 0 25px rgba(0,0,0,.3);
+    text-align:center;
+    transform:scale(0);
+    transition:0.8s;
+}
+
+.show{transform:scale(1);}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    color:pink;
+    animation:fade 1s forwards;
+}
+@keyframes fade{
+    to{opacity:0;transform:translateY(-25px);}
+}
+
+.tip{
+    position:absolute;
+    bottom:20px;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="letter" id="letter">
+<h2>Dear Sajrina,</h2>
+<p>
+May Allah bless you with happiness, peace, and success.<br><br>
+May you come closer to your dreams and achieve everything your heart desires.
+</p>
+<div style="text-align:right;">❤</div>
+</div>
+
+<div class="tip">Swipe up to open</div>
+
+<script>
+let startY=0;
+
+/* Hearts */
+document.addEventListener("mousemove",e=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=e.pageX+"px";
+    h.style.top=e.pageY+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+});
+
+/* Touch */
+document.addEventListener("touchstart",e=>{
+    startY=e.touches[0].clientY;
+});
+document.addEventListener("touchend",e=>{
+    if(startY-e.changedTouches[0].clientY>50){
+        open();
+    }
+});
+
+/* Mouse */
+document.addEventListener("mousedown",e=>{
+    startY=e.clientY;
+});
+document.addEventListener("mouseup",e=>{
+    if(startY-e.clientY>50){
+        open();
+    }
+});
+
+function open(){
+    document.getElementById("letter").classList.add("show");
+    document.querySelector(".tip").style.display="none";
+}
+</script>
+
+</body>
+</html>

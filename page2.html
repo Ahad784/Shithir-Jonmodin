@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Blow the Candle</title>
+<style>
+body{
+    margin:0;
+    background:#e6f7ff;
+    text-align:center;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+p{font-size:20px;}
+
+.cake{
+    width:240px;
+    height:170px;
+    background:#6b3e26;
+    margin:180px auto;
+    border-radius:14px;
+    position:relative;
+}
+
+.cream{
+    height:45px;
+    background:#fff;
+    border-radius:14px 14px 0 0;
+}
+
+.candle{
+    width:12px;
+    height:45px;
+    background:#ff4d4d;
+    margin:0 auto;
+    position:relative;
+}
+
+/* Flame */
+.flame{
+    position:absolute;
+    top:-24px;
+    left:50%;
+    width:14px;
+    height:22px;
+    background:radial-gradient(circle at 30% 30%, #fff, #ffcc00, #ff6600);
+    border-radius:50%;
+    transform:translateX(-50%);
+    animation:flicker .15s infinite alternate;
+    box-shadow:0 0 18px #ffae00;
+}
+
+@keyframes flicker{
+    from{transform:translateX(-50%) scale(1);}
+    to{transform:translateX(-50%) scale(0.9) rotate(-2deg);}
+}
+
+/* Smoke */
+.smoke{
+    position:absolute;
+    top:-30px;
+    left:50%;
+    width:18px;
+    height:18px;
+    background:rgba(200,200,200,.6);
+    border-radius:50%;
+    animation:smoke 2s ease-out forwards;
+}
+@keyframes smoke{
+    to{transform:translate(-50%,-60px) scale(2);opacity:0;}
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    color:pink;
+    pointer-events:none;
+    animation:fade 1s forwards;
+}
+@keyframes fade{
+    to{opacity:0;transform:translateY(-25px);}
+}
+</style>
+</head>
+
+<body>
+
+<p>Swipe sideways to blow the candle</p>
+
+<div class="cake">
+    <div class="cream"></div>
+    <div class="candle" id="candle">
+        <div class="flame" id="flame"></div>
+    </div>
+</div>
+
+<audio id="blow">
+    <source src="https://www.soundjay.com/human/blow-air-01.mp3">
+</audio>
+
+<script>
+let startX=0, blown=false;
+
+/* Hearts */
+document.addEventListener("mousemove",e=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=e.pageX+"px";
+    h.style.top=e.pageY+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+});
+
+/* Touch + Mouse */
+document.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+document.addEventListener("touchend",e=>{
+    if(Math.abs(e.changedTouches[0].clientX-startX)>50) blow();
+});
+document.addEventListener("mousedown",e=>startX=e.clientX);
+document.addEventListener("mouseup",e=>{
+    if(Math.abs(e.clientX-startX)>50) blow();
+});
+
+function blow(){
+    if(blown) return;
+    blown=true;
+    document.getElementById("flame").remove();
+    document.getElementById("blow").play();
+
+    for(let i=0;i<4;i++){
+        let s=document.createElement("div");
+        s.className="smoke";
+        s.style.left="50%";
+        document.getElementById("candle").appendChild(s);
+        setTimeout(()=>s.remove(),2000);
+    }
+
+    setTimeout(()=>location="page3.html",1600);
+}
+</script>
+
+</body>
+</html>
+

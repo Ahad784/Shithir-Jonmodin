@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Cut the Cake</title>
+<style>
+body{
+    margin:0;
+    background:#dff4ff;
+    text-align:center;
+    font-family:Arial;
+    overflow:hidden;
+}
+
+p{font-size:20px;}
+
+.cake-wrapper{
+    position:relative;
+    width:240px;
+    height:170px;
+    margin:200px auto;
+}
+
+.cake-half{
+    position:absolute;
+    width:120px;
+    height:170px;
+    background:#6b3e26;
+    border-radius:14px;
+    transition:1s ease;
+}
+
+.left{left:0;}
+.right{right:0;}
+
+.cut .left{transform:translateX(-45px) rotate(-6deg);}
+.cut .right{transform:translateX(45px) rotate(6deg);}
+
+/* Knife */
+.knife{
+    position:fixed;
+    width:120px;
+    height:6px;
+    background:silver;
+    top:-20px;
+    left:50%;
+    transform:translateX(-50%);
+    border-radius:3px;
+    opacity:0;
+}
+
+/* Crumbs */
+.crumb{
+    position:absolute;
+    width:6px;
+    height:6px;
+    background:#8b4513;
+    animation:crumb 1s ease-out forwards;
+}
+@keyframes crumb{
+    to{transform:translate(var(--x),var(--y));opacity:0;}
+}
+
+/* Hearts */
+.heart{
+    position:fixed;
+    color:pink;
+    pointer-events:none;
+    animation:fade 1s forwards;
+}
+@keyframes fade{
+    to{opacity:0;transform:translateY(-25px);}
+}
+</style>
+</head>
+
+<body>
+
+<p>Swipe down to cut the cake</p>
+
+<div class="cake-wrapper" id="cake">
+    <div class="cake-half left"></div>
+    <div class="cake-half right"></div>
+</div>
+
+<div class="knife" id="knife"></div>
+
+<audio id="cut">
+    <source src="https://www.soundjay.com/mechanical/scissors-cut-01.mp3">
+</audio>
+
+<script>
+let startY=0, done=false;
+const knife=document.getElementById("knife");
+
+/* Hearts */
+document.addEventListener("mousemove",e=>{
+    let h=document.createElement("div");
+    h.className="heart";
+    h.innerHTML="❤";
+    h.style.left=e.pageX+"px";
+    h.style.top=e.pageY+"px";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1000);
+});
+
+/* Swipe start */
+document.addEventListener("touchstart",e=>{
+    startY=e.touches[0].clientY;
+    knife.style.opacity=1;
+});
+document.addEventListener("mousedown",e=>{
+    startY=e.clientY;
+    knife.style.opacity=1;
+});
+
+/* Knife follow */
+document.addEventListener("touchmove",e=>{
+    knife.style.top=e.touches[0].clientY+"px";
+});
+document.addEventListener("mousemove",e=>{
+    knife.style.top=e.clientY+"px";
+});
+
+/* Swipe end */
+document.addEventListener("touchend",e=>{
+    if(e.changedTouches[0].clientY-startY>60) cut();
+});
+document.addEventListener("mouseup",e=>{
+    if(e.clientY-startY>60) cut();
+});
+
+function cut(){
+    if(done) return;
+    done=true;
+    knife.style.opacity=0;
+    document.getElementById("cake").classList.add("cut");
+    document.getElementById("cut").play();
+
+    for(let i=0;i<12;i++){
+        let c=document.createElement("div");
+        c.className="crumb";
+        c.style.left="50%";
+        c.style.top="50%";
+        c.style.setProperty("--x",(Math.random()*120-60)+"px");
+        c.style.setProperty("--y",(Math.random()*120-60)+"px");
+        document.getElementById("cake").appendChild(c);
+        setTimeout(()=>c.remove(),1000);
+    }
+
+    setTimeout(()=>location="page4.html",1600);
+}
+</script>
+
+</body>
+</html>
+
